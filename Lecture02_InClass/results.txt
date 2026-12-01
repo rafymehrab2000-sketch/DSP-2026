@@ -1,0 +1,5 @@
+fs_low (Hz) | Nyquist (Hz) | Observed peak (Hz) | Aliasing
+      24000 |        12000 |               7000 | No
+      16000 |         8000 |               7000 | No
+      12000 |         6000 |               5000 | Yes
+       8000 |         4000 |               1000 | Yes

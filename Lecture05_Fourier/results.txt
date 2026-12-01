@@ -1,0 +1,10 @@
+Ex1: H =  1 -> max overshoot = 1.273
+Ex1: H =  3 -> max overshoot = 1.200
+Ex1: H =  9 -> max overshoot = 1.182
+Ex1: H = 25 -> max overshoot = 1.179
+Ex2: N = 200, bin spacing = fs/N = 1.00 Hz
+Ex2: peaks at [15 40] Hz with amplitudes [0.8 0.4]
+Ex3: d = 0, f2 = 13.20 Hz
+Ex3: T = 1 s -> bin spacing 1.00 Hz
+Ex3: T = 4 s -> bin spacing 0.25 Hz
+Ex4: |fft(x,4)| = [4 0 0 0]

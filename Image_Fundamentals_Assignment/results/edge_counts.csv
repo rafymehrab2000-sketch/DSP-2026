@@ -1,0 +1,4 @@
+Detector,EdgePixels_Clean,EdgePixels_Noisy,Increase_pct
+Sobel (Gauss sigma=1 first),2099,2024,-3.6
+Canny sigma=1,7816,18122,131.9
+Canny sigma=3,2780,3185,14.6

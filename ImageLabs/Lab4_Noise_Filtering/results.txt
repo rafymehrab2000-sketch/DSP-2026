@@ -1,0 +1,5 @@
+Method        | Gaussian noise: MSE     SNR(dB) | Salt&pepper: MSE     SNR(dB)
+Noisy         |              0.00961    11.50 |           0.01592     9.31
+Mean 3x3      |              0.00128    20.25 |           0.00217    17.98
+Gaussian 3x3  |              0.00185    18.65 |           0.00317    16.32
+Median 3x3    |              0.00187    18.61 |           0.00014    29.86

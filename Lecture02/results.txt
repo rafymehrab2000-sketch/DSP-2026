@@ -1,0 +1,6 @@
+fs (Hz) | Nyquist fs/2 (Hz) | Apparent frequency (Hz) | Aliasing
+     15 |               7.5 |                       5 | YES
+     20 |              10.0 |                      10 | BORDERLINE (exactly Nyquist)
+     25 |              12.5 |                      10 | NO
+     50 |              25.0 |                      10 | NO
+    100 |              50.0 |                      10 | NO

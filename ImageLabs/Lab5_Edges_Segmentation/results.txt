@@ -1,0 +1,2 @@
+Edge pixels: Sobel 4757 | Prewitt 4740 | Canny 6821 | LoG 8386
+Otsu level = 0.396 | regions raw = 89 | regions after cleaning = 8
