@@ -1,0 +1,4 @@
+Filter,PSNR_Gaussian,PSNR_SaltPepper
+Mean 3x3,24.38,23.44
+Gaussian s=1,24.82,23.97
+Median 3x3,24.17,26.77
