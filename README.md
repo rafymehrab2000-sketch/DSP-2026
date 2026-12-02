@@ -1,32 +1,30 @@
-# Lab 6 – Mini Project: Integrated Image Processing Pipeline
+# Digital Signal Processing 2026 – Md Mehrab Hasan Rafy
+Savonia UAS · Digital Signal Processing (Torunoglu) · GitHub portfolio
 
-Script: `Lab6_mini_project.m`. Figures: `fig_01` … `fig_04`. Numbers: `results.txt`.
+All work is in MATLAB (with the Signal Processing, Image Processing and, for Lab 7, Deep Learning toolboxes). Every folder has its own `README.md` with the explanations and answers. Every script saves its own figures and results next to it.
 
-## Problem
-A cheap camera gives a **dark, low-contrast and noisy** photo (dead/hot pixels plus sensor noise). The goal is to make the object outlines clearly visible, e.g. for inspection or counting.
-**Image:** `pout.tif` (MATLAB sample, already low-contrast). I added 3 % salt-and-pepper noise and light Gaussian noise to simulate the camera.
+**Run everything:** open this folder in MATLAB and type `run_all`.
 
-## Pipeline
-| Stage | MATLAB | DSP idea |
+## Contents
+| Folder | Assignment | Topics |
 |---|---|---|
-| 1. Denoise | `medfilt2(I,[3 3])` | **Non-linear filter**: removes impulse noise while keeping edges (a mean filter would smear the dots) |
-| 2. Enhance | `imadjust(I, stretchlim(I), [0 1])` | **Point operation / amplitude mapping**: stretches the narrow grey range to the full 0–1 range |
-| 3. Edges | `edge(I,'Canny')` | **High-pass / gradient**: edges are high spatial frequencies. Canny smooths, then uses 2 thresholds |
-| 4. Frequency LP | `fft2`, circular mask r < 60, `ifft2` | **Convolution theorem**: low-pass by multiplying in the frequency domain |
+| [Lecture01](Lecture01) | Assignment 01 – Signal Visualization | sine waves, frequency, amplitude, noise |
+| [Lecture02](Lecture02) | Sampling and Aliasing Investigation | Nyquist, aliasing, choosing fs |
+| [Lecture02_InClass](Lecture02_InClass) | Hearing and Seeing Aliasing | 7 kHz tone, downsampling, folding |
+| [Lecture03](Lecture03) | Discrete-Time Operations and Convolution | scaling, delay, h[n], moving average |
+| [Lecture04_ZTransform](Lecture04_ZTransform) | Z-Transform and Sample Delays | X(z), z⁻¹ delay, H(z), FIR |
+| [Lecture05_Fourier](Lecture05_Fourier) | Fourier Series, DTFT and DFT | Gibbs, FFT bins, leakage, zero-padding |
+| [Lecture06_Filtering](Lecture06_Filtering) | Practical Digital Filtering | FIR vs IIR, RMSE, 50 Hz notch |
+| [Lecture06_InClass_WAV](Lecture06_InClass_WAV) | Inspect and filter a WAV file | spectrogram, low-pass |
+| [ImageLabs/Lab1…](ImageLabs/Lab1_Image_as_2D_Signal) | Lab 1 – Image as 2D Signal | quantization, histogram, gamma, aliasing |
+| [ImageLabs/Lab2…](ImageLabs/Lab2_2D_Convolution) | Lab 2 – 2D Convolution | kernels, blur, sharpen, Sobel, boundaries |
+| [ImageLabs/Lab3…](ImageLabs/Lab3_FFT2_Filtering) | Lab 3 – fft2 filtering | spectrum, ideal vs Gaussian LP, ringing |
+| [ImageLabs/Lab4…](ImageLabs/Lab4_Noise_Filtering) | Lab 4 – Noise and Filtering | Gaussian vs S&P, mean vs median, MSE/SNR |
+| [ImageLabs/Lab5…](ImageLabs/Lab5_Edges_Segmentation) | Lab 5 – Edges and Segmentation | Sobel, Canny, LoG, Otsu, labelling |
+| [Lab6_Mini_Project](Lab6_Mini_Project) | Lab 6 – Mini Project: integrated pipeline | median denoise, contrast stretch, Canny, frequency LP (PSNR 20.3 → 33.3 dB) |
+| [ImageLabs/Lab7…](ImageLabs/Lab7_Traditional_vs_AI) | Lab 7 – Traditional vs AI filters | Wiener vs DnCNN, PSNR/SSIM |
+| [Image_Fundamentals_Assignment](Image_Fundamentals_Assignment) | Individual Assignment – Image Fundamentals | Option C: edge detectors |
+| [Image_InClass_Exercises](Image_InClass_Exercises/exercises) | In-class exercises 1–6 | quantization … coin segmentation |
 
-![pipeline](fig_01.png)
-![edges](fig_02.png)
-![histograms](fig_03.png)
-
-## Results
-- **Denoising:** PSNR against the clean reference rises after the median filter (`results.txt`), and the black/white dots disappear.
-- **Contrast:** the histogram goes from a narrow peak in the middle to the full range (fig 3), so faces, clothes and background separate clearly.
-- **Edges:** Canny on the raw noisy image finds many false edges at the noise dots. After the pipeline, the edge count drops a lot, and the remaining edges are the real outlines (fig 2).
-- **Frequency low-pass:** smooths the image but shows slight **ringing** next to strong edges, because the ideal mask has a hard cut-off (sinc in space).
-
-## Discussion
-- **Order matters:** denoise **before** enhancing. `imadjust` would also stretch the noise, and Canny would turn noise into edges.
-- **Limitations:** the Canny thresholds and the low-pass radius were chosen by eye for this image. The noise is simulated. There's no ground-truth edge map, so "better edges" is judged visually plus by the edge count.
-- **Improvements:** a Gaussian low-pass instead of the ideal one (no ringing), adaptive thresholds, or the Wiener filter / a denoising network (Lab 7) for Gaussian noise.
-
-**AI usage:** Claude helped structure the pipeline script. I ran it in MATLAB and checked the figures and the numbers in `results.txt`.
+## Use of AI
+I used Claude as an assistant to write and explain MATLAB code. I ran every script myself, checked the figures and numbers, and I can explain each result.
